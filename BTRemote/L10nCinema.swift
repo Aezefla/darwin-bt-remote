@@ -3,6 +3,18 @@ import SwiftUI
 
 extension L10n {
     enum Cinema {
+        static var shrink: LocalizedStringKey {
+            "cinema.shrink"
+        }
+
+        static var windowShrink: LocalizedStringKey {
+            "cinema.window_shrink"
+        }
+
+        static var windowMinimize: LocalizedStringKey {
+            "cinema.window_minimize"
+        }
+
         static var connected: LocalizedStringKey {
             "cinema.connected"
         }

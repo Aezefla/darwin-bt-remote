@@ -9,7 +9,9 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.escape
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.back
+        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.command
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.shrink
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
         @State private var showsAdvanced = false
 
@@ -41,6 +43,15 @@
                         Picker(L10n.Cinema.backButton, selection: $backMode) {
                             Text(L10n.Cinema.backEscape).tag(BackMode.escape)
                             Text(L10n.Cinema.backNavigation).tag(BackMode.back)
+                            Text(verbatim: "⌘ ←").tag(BackMode.commandLeft)
+                        }
+                        Picker(L10n.Remote.home, selection: $homeMode) {
+                            Text(verbatim: "⌘ H").tag(HomeMode.command)
+                            Text(verbatim: "🌐 H").tag(HomeMode.globe)
+                        }
+                        Picker(L10n.Cinema.shrink, selection: $windowMode) {
+                            Text(L10n.Cinema.windowShrink).tag(WindowMode.shrink)
+                            Text(L10n.Cinema.windowMinimize).tag(WindowMode.minimize)
                         }
                     }
                     Section(footer: Text(L10n.Cinema.advancedHint)) {

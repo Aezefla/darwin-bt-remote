@@ -10,7 +10,17 @@
 
     /// what the back button sends, since apps disagree
     enum BackMode: String, CaseIterable {
-        case escape, back
+        case escape, back, commandLeft
+    }
+
+    /// how to leave the app
+    enum HomeMode: String, CaseIterable {
+        case command, globe
+    }
+
+    /// what the shrink button does to the front window
+    enum WindowMode: String, CaseIterable {
+        case shrink, minimize
     }
 
     enum CinemaStyle {
@@ -41,11 +51,14 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.escape
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.back
+        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.command
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.shrink
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
         @AppStorage(HIDSettings.advertisedNameKey) private var advertisedName = L10n.Bluetooth.advertisedName
         @StateObject private var link = MouseLink()
         @StateObject private var screen = ScreenKeeper()
+        @StateObject private var shortcuts = ShortcutRunner()
         @State private var panel: Panel?
         @State private var typing = false
 
@@ -284,11 +297,11 @@
                 HStack(spacing: CinemaStyle.gap) {
                     CinemaButton(
                         icon: "chevron.backward", label: L10n.Remote.back, showsLabel: true,
-                        onPress: _back, onRelease: { hid.sendKeyboard(.zero); hid.sendConsumer(.zero) }
+                        onPress: _back, onRelease: _backEnded
                     )
                     CinemaButton(
-                        icon: "house.fill", label: L10n.Remote.home, showsLabel: true,
-                        onPress: { _consumer(.acHome) }, onRelease: _consumerEnded
+                        icon: "arrow.down.right.and.arrow.up.left", label: L10n.Cinema.shrink, showsLabel: true,
+                        onPress: _shrink, onRelease: {}
                     )
                     CinemaButton(
                         icon: "keyboard", label: L10n.Cinema.type, showsLabel: true,
@@ -296,6 +309,7 @@
                     )
                 }
                 .frame(height: 68)
+                HomeBar(label: L10n.Remote.home, onPress: _home)
             }
         }
 
@@ -319,6 +333,31 @@
             switch backMode {
             case .escape: hid.sendKeyboard(KeyboardReport(keys: [.escape]))
             case .back: hid.sendConsumer(.acBack)
+            case .commandLeft: shortcuts.run(.command(.leftArrow), on: hid)
+            }
+        }
+
+        private func _backEnded() {
+            switch backMode {
+            case .escape: hid.sendKeyboard(.zero)
+            case .back: hid.sendConsumer(.zero)
+            case .commandLeft: break
+            }
+        }
+
+        private func _home() {
+            screen.touched()
+            switch homeMode {
+            case .command: shortcuts.run(.command(.h), on: hid)
+            case .globe: shortcuts.run(.globe(.h), on: hid)
+            }
+        }
+
+        private func _shrink() {
+            screen.touched()
+            switch windowMode {
+            case .shrink: shortcuts.run(.globe(.f), on: hid)
+            case .minimize: shortcuts.run(.command(.m), on: hid)
             }
         }
 
@@ -363,6 +402,32 @@
                 .navigationViewStyle(.stack)
                 .tint(CinemaStyle.accent)
             }
+        }
+    }
+
+    /// a long centered bar at the bottom, where the iPad has its own
+    struct HomeBar: View {
+        let label: LocalizedStringKey
+        let onPress: () -> Void
+        @State private var pressed = false
+
+        var body: some View {
+            HStack(spacing: 10) {
+                Image(systemName: "house.fill").font(.system(size: 18, weight: .semibold))
+                Text(label).font(.subheadline.weight(.semibold))
+            }
+            .foregroundColor(.white)
+            .frame(maxWidth: 260)
+            .frame(height: 52)
+            .background(Capsule().fill(pressed ? Color.white.opacity(0.32) : Color.white.opacity(0.18)))
+            .scaleEffect(pressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.12), value: pressed)
+            .contentShape(Capsule())
+            .modifier(PressGesture(onPress: onPress, onRelease: {}, pressed: $pressed))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(label)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { onPress() }
         }
     }
 

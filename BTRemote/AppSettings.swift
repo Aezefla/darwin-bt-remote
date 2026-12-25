@@ -12,6 +12,8 @@ enum AppSettings {
     static let scrollInertiaKey = "scrollInertia"
     static let skipModeKey = "skipMode"
     static let backModeKey = "backMode"
+    static let homeModeKey = "homeMode"
+    static let windowModeKey = "windowMode"
     static let hasUsedPadKey = "hasUsedPad"
 
     static let maxAdvertisedNameLength = 26

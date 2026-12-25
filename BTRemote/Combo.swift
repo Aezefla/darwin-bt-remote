@@ -185,7 +185,7 @@ private let reportMap = Data([
     0x81, 0x06, //   Input (Data,Var,Rel)
     0xC0, // End Collection
 
-    // consumer control: report ID 6 (68 bytes)
+    // consumer control: report ID 6 (69 bytes)
     0x05, 0x0C, // Usage Page (Consumer)
     0x09, 0x01, // Usage (Consumer Control)
     0xA1, 0x01, // Collection (Application)
@@ -206,7 +206,7 @@ private let reportMap = Data([
     0x81, 0x00, //   Input (Data,Array,Abs)
     0x1A, 0x01, 0x02, //   Usage Min (0x0201)
     0x2A, 0xB0, 0x02, //   Usage Max (0x02B0)
-    0x25, 0xB0, //   Logical Max (0xB0)
+    0x26, 0xB0, 0x00, //   Logical Max (0x00B0): one byte would read as -80
     0x81, 0x00, //   Input (Data,Array,Abs)
     0xA1, 0x03, //   Collection (Report)
     0x19, 0x00, //     Usage Min (0)

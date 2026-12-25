@@ -169,4 +169,6 @@ enum ConsumerKey: UInt16, Sendable, Equatable {
 extension ConsumerReport {
     static let acHome = ConsumerReport(acUsageB: 0x23)
     static let acBack = ConsumerReport(acUsageB: 0x24)
+    /// AC Next Keyboard Layout Select (0x029D), the Globe key on Apple devices
+    static let globe = ConsumerReport(acUsageB: 0x9D)
 }
