@@ -16,10 +16,12 @@
 
     /// what the shrink button does to the open app
     enum WindowMode: String, CaseIterable {
-        case switcher, fullScreen, minimize
+        case miniVideo, taught, fullScreen, minimize, switcher
 
         var label: LocalizedStringKey {
             switch self {
+            case .miniVideo: L10n.Cinema.windowMini
+            case .taught: L10n.Cinema.taughtSpot
             case .switcher: L10n.Cinema.windowSwitcher
             case .fullScreen: L10n.Cinema.windowShrink
             case .minimize: L10n.Cinema.windowMinimize
@@ -29,11 +31,11 @@
 
     /// iPadOS has no universal back key, so apps differ
     enum BackMode: String, CaseIterable {
-        case edgeSwipe, escape, navigation, commandLeft, commandBracket
+        case taught, escape, navigation, commandLeft, commandBracket
 
         var label: LocalizedStringKey {
             switch self {
-            case .edgeSwipe: L10n.Cinema.backSwipe
+            case .taught: L10n.Cinema.taughtSpot
             case .escape: L10n.Cinema.backEscape
             case .navigation: L10n.Cinema.backNavigation
             case .commandLeft: "⌘ ←"
@@ -47,6 +49,8 @@
         let hid: HIDInput
         let shortcuts: ShortcutRunner
         let link: MouseLink
+        let backSpot: String
+        let windowSpot: String
 
         func home(_ mode: HomeMode) {
             switch mode {
@@ -58,6 +62,9 @@
 
         func window(_ mode: WindowMode) {
             switch mode {
+            // a playing video goes on in a small window when its app closes
+            case .miniVideo: shortcuts.run(.consumer(ConsumerReport(key: .menu)), on: hid)
+            case .taught: _tap(windowSpot)
             case .switcher: shortcuts.run(.doubleConsumer(ConsumerReport(key: .menu)), on: hid)
             case .fullScreen: shortcuts.run(.globe(.f), on: hid)
             case .minimize: shortcuts.run(.command(.m), on: hid)
@@ -66,12 +73,17 @@
 
         func back(_ mode: BackMode) {
             switch mode {
-            case .edgeSwipe: link.swipeFromLeftEdge()
+            case .taught: _tap(backSpot)
             case .escape: shortcuts.run(.key(.escape), on: hid)
             case .navigation: shortcuts.run(.consumer(.acBack), on: hid)
             case .commandLeft: shortcuts.run(.command(.leftArrow), on: hid)
             case .commandBracket: shortcuts.run(.command(.leftBracket), on: hid)
             }
+        }
+
+        private func _tap(_ spot: String) {
+            guard let spot = ScreenSpot(spot) else { return }
+            link.play(spot.tapReports)
         }
     }
 

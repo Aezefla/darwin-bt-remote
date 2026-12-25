@@ -163,6 +163,10 @@ enum L10n {
     }
 
     enum Action {
+        static var cancel: LocalizedStringKey {
+            "action.cancel"
+        }
+
         static var startAdvertising: LocalizedStringKey {
             "action.start_advertising"
         }

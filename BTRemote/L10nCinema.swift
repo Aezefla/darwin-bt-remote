@@ -3,16 +3,48 @@ import SwiftUI
 
 extension L10n {
     enum Cinema {
+        static var windowMini: LocalizedStringKey {
+            "cinema.window_mini"
+        }
+
+        static var taughtSpot: LocalizedStringKey {
+            "cinema.taught_spot"
+        }
+
+        static var teachBack: LocalizedStringKey {
+            "cinema.teach_back"
+        }
+
+        static var teachWindow: LocalizedStringKey {
+            "cinema.teach_window"
+        }
+
+        static var teachStep1: LocalizedStringKey {
+            "cinema.teach_step1"
+        }
+
+        static var teachStep2: LocalizedStringKey {
+            "cinema.teach_step2"
+        }
+
+        static var teachStep3: LocalizedStringKey {
+            "cinema.teach_step3"
+        }
+
+        static var teachRestart: LocalizedStringKey {
+            "cinema.teach_restart"
+        }
+
+        static var teachSave: LocalizedStringKey {
+            "cinema.teach_save"
+        }
+
         static var homeButton: LocalizedStringKey {
             "cinema.home_button"
         }
 
         static var windowSwitcher: LocalizedStringKey {
             "cinema.window_switcher"
-        }
-
-        static var backSwipe: LocalizedStringKey {
-            "cinema.back_swipe"
         }
 
         static var testHint: LocalizedStringKey {

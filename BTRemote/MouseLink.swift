@@ -13,10 +13,20 @@
         private var momentum: ScrollMomentum?
         private var displayLink: CADisplayLink?
         private var blockedFrames = 0
-        private var swipe: Task<Void, Never>?
+        private var script: [MouseReport] = []
+        private var recorder: SpotRecorder?
+
+        private var isIdle: Bool {
+            queue.isEmpty && momentum == nil && script.isEmpty && !(recorder?.hasPending ?? false)
+        }
 
         func move(dX: Int, dY: Int) {
-            queue.add(dX: dX, dY: dY)
+            if recorder != nil {
+                // the corner has to be reached before counting
+                if script.isEmpty { recorder?.push(dX: dX, dY: dY) }
+            } else {
+                queue.add(dX: dX, dY: dY)
+            }
             _wake()
         }
 
@@ -40,24 +50,24 @@
             release(button)
         }
 
-        /// pushes the pointer to the left edge, then drags inwards, like the back gesture
-        func swipeFromLeftEdge() {
-            guard swipe == nil else { return }
+        /// sends prepared reports one per frame, before anything else
+        func play(_ reports: [MouseReport]) {
+            guard script.isEmpty else { return }
             stopCoasting()
-            swipe = Task {
-                defer { swipe = nil }
-                for _ in 0 ..< 16 {
-                    move(dX: -127, dY: 0)
-                    try? await Task.sleep(nanoseconds: 17_000_000)
-                }
-                press(.left)
-                try? await Task.sleep(nanoseconds: 60_000_000)
-                for _ in 0 ..< 16 {
-                    move(dX: 45, dY: 0)
-                    try? await Task.sleep(nanoseconds: 17_000_000)
-                }
-                release(.left)
-            }
+            script = reports
+            _wake()
+        }
+
+        /// parks the pointer in the corner, then counts every step it takes from there
+        func startRecording() {
+            script.removeAll()
+            play(ScreenSpot.cornerReports)
+            recorder = SpotRecorder()
+        }
+
+        func finishRecording() -> ScreenSpot? {
+            defer { recorder = nil }
+            return recorder?.spot
         }
 
         func coast(_ momentum: ScrollMomentum?) {
@@ -75,7 +85,7 @@
         private func _wake() {
             guard displayLink == nil else { return }
             _flush()
-            guard !queue.isEmpty || momentum != nil else { return }
+            guard !isIdle else { return }
             let link = CADisplayLink(target: self, selector: #selector(_tick(_:)))
             link.add(to: .main, forMode: .common)
             displayLink = link
@@ -88,7 +98,7 @@
                 momentum = current.isFinished ? nil : current
             }
             _flush()
-            if queue.isEmpty, momentum == nil {
+            if isIdle {
                 link.invalidate()
                 displayLink = nil
             }
@@ -100,7 +110,11 @@
                 return
             }
             blockedFrames = 0
-            if let report = queue.next() { hid.sendMouse(report) }
+            if !script.isEmpty {
+                hid.sendMouse(script.removeFirst())
+            } else if let report = recorder?.next() ?? queue.next() {
+                hid.sendMouse(report)
+            }
         }
     }
 #endif

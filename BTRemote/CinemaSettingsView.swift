@@ -9,9 +9,12 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.edgeSwipe
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.taught
         @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.menu
-        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.switcher
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.miniVideo
+        @AppStorage(AppSettings.backSpotKey) private var backSpot = ""
+        @AppStorage(AppSettings.windowSpotKey) private var windowSpot = ""
+        @State private var teaching: String?
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
         @StateObject private var link = MouseLink()
         @StateObject private var shortcuts = ShortcutRunner()
@@ -45,6 +48,8 @@
                         tester(L10n.Remote.home, $homeMode, { $0.label }) { actions.home($0) }
                         tester(L10n.Cinema.shrink, $windowMode, { $0.label }) { actions.window($0) }
                         tester(L10n.Cinema.backButton, $backMode, { $0.label }) { actions.back($0) }
+                        teacher(L10n.Cinema.teachBack, "back", $backSpot)
+                        if windowMode == .taught { teacher(L10n.Cinema.teachWindow, "window", $windowSpot) }
                     }
                     Section(footer: Text(L10n.Cinema.advancedHint)) {
                         Button { showsAdvanced = true } label: {
@@ -80,7 +85,15 @@
         }
 
         private var actions: RemoteActions {
-            RemoteActions(hid: hid, shortcuts: shortcuts, link: link)
+            RemoteActions(hid: hid, shortcuts: shortcuts, link: link, backSpot: backSpot, windowSpot: windowSpot)
+        }
+
+        private func teacher(_ title: LocalizedStringKey, _ id: String, _ spot: Binding<String>) -> some View {
+            NavigationLink(tag: id, selection: $teaching) {
+                TeachSpotView(title: title, spot: spot) { teaching = nil }
+            } label: {
+                Text(title)
+            }
         }
 
         private func tester<Mode: RawRepresentable & CaseIterable & Hashable>(

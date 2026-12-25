@@ -19,7 +19,7 @@
     /// the whole remote on one dark screen: big touchpad above, big buttons below
     struct CinemaView: View {
         private enum Panel: String, Identifiable {
-            case settings, devices
+            case settings, devices, teachBack, teachWindow
 
             var id: String {
                 rawValue
@@ -36,9 +36,11 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.edgeSwipe
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.taught
         @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.menu
-        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.switcher
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.miniVideo
+        @AppStorage(AppSettings.backSpotKey) private var backSpot = ""
+        @AppStorage(AppSettings.windowSpotKey) private var windowSpot = ""
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
         @AppStorage(HIDSettings.advertisedNameKey) private var advertisedName = L10n.Bluetooth.advertisedName
         @StateObject private var link = MouseLink()
@@ -307,12 +309,12 @@
         }
 
         private var actions: RemoteActions {
-            RemoteActions(hid: hid, shortcuts: shortcuts, link: link)
+            RemoteActions(hid: hid, shortcuts: shortcuts, link: link, backSpot: backSpot, windowSpot: windowSpot)
         }
 
         private func _back() {
             screen.touched()
-            actions.back(backMode)
+            if backMode == .taught, backSpot.isEmpty { panel = .teachBack } else { actions.back(backMode) }
         }
 
         private func _home() {
@@ -322,7 +324,7 @@
 
         private func _shrink() {
             screen.touched()
-            actions.window(windowMode)
+            if windowMode == .taught, windowSpot.isEmpty { panel = .teachWindow } else { actions.window(windowMode) }
         }
 
         private func _tap(_ key: ConsumerKey) {
@@ -354,11 +356,29 @@
                 .animation(.easeInOut(duration: screen.isDimmed ? 1.5 : 0.15), value: screen.isDimmed)
         }
 
+        private func _teach(_ title: LocalizedStringKey, _ spot: Binding<String>) -> some View {
+            NavigationView {
+                TeachSpotView(title: title, spot: spot) { panel = nil }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(L10n.Action.cancel) { panel = nil }
+                        }
+                    }
+            }
+            .navigationViewStyle(.stack)
+            .tint(CinemaStyle.accent)
+            .interactiveDismissDisabled()
+        }
+
         @ViewBuilder
         private func _sheet(_ panel: Panel) -> some View {
             switch panel {
             case .settings:
                 CinemaSettingsView { self.panel = nil }
+            case .teachBack:
+                _teach(L10n.Cinema.teachBack, $backSpot)
+            case .teachWindow:
+                _teach(L10n.Cinema.teachWindow, $windowSpot)
             case .devices:
                 NavigationView {
                     DeviceListView()
