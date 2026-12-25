@@ -1,8 +1,10 @@
 #if os(iOS)
     import Foundation
 
-    /// a system shortcut, as a hardware keyboard would type it
+    /// one complete key press, always released on its own
     enum SystemShortcut {
+        case key(Keycode)
+        case consumer(ConsumerReport)
         case command(Keycode)
         case globe(Keycode)
     }
@@ -19,6 +21,14 @@
             last = Task {
                 await previous?.value
                 switch shortcut {
+                case let .key(key):
+                    hid.sendKeyboard(KeyboardReport(keys: [key]))
+                    await Self.pause()
+                    hid.sendKeyboard(.zero)
+                case let .consumer(report):
+                    hid.sendConsumer(report)
+                    await Self.pause()
+                    hid.sendConsumer(.zero)
                 case let .command(key):
                     hid.sendKeyboard(KeyboardReport(modifiers: .leftGUI))
                     await Self.pause()

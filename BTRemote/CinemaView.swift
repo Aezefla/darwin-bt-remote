@@ -266,16 +266,16 @@
                 HStack(spacing: CinemaStyle.gap) {
                     CinemaButton(
                         icon: "gobackward.10", label: L10n.Cinema.skipBack,
-                        onPress: { _skip(.leftArrow, .rewind) }, onRelease: _skipEnded
+                        onPress: { _skip(.leftArrow, .rewind) }, onRelease: {}
                     )
                     CinemaButton(
                         icon: "playpause.fill", label: L10n.Media.playPause, iconSize: 32,
                         fill: CinemaStyle.accent, tint: .black,
-                        onPress: { _consumer(ConsumerReport(key: .playPause)) }, onRelease: _consumerEnded
+                        onPress: { _tap(.playPause) }, onRelease: {}
                     )
                     CinemaButton(
                         icon: "goforward.10", label: L10n.Cinema.skipForward,
-                        onPress: { _skip(.rightArrow, .fastForward) }, onRelease: _skipEnded
+                        onPress: { _skip(.rightArrow, .fastForward) }, onRelease: {}
                     )
                 }
                 .frame(height: 78)
@@ -286,7 +286,7 @@
                     )
                     CinemaButton(
                         icon: "speaker.slash.fill", label: L10n.Media.mute,
-                        onPress: { _consumer(ConsumerReport(key: .mute)) }, onRelease: _consumerEnded
+                        onPress: { _tap(.mute) }, onRelease: {}
                     )
                     CinemaButton(
                         icon: "speaker.plus.fill", label: L10n.Media.volumeUp,
@@ -297,7 +297,7 @@
                 HStack(spacing: CinemaStyle.gap) {
                     CinemaButton(
                         icon: "chevron.backward", label: L10n.Remote.back, showsLabel: true,
-                        onPress: _back, onRelease: _backEnded
+                        onPress: _back, onRelease: {}
                     )
                     CinemaButton(
                         icon: "arrow.down.right.and.arrow.up.left", label: L10n.Cinema.shrink, showsLabel: true,
@@ -316,32 +316,17 @@
         private func _skip(_ key: Keycode, _ media: ConsumerKey) {
             screen.touched()
             switch skipMode {
-            case .arrows: hid.sendKeyboard(KeyboardReport(keys: [key]))
-            case .media: hid.sendConsumer(ConsumerReport(key: media))
-            }
-        }
-
-        private func _skipEnded() {
-            switch skipMode {
-            case .arrows: hid.sendKeyboard(.zero)
-            case .media: hid.sendConsumer(.zero)
+            case .arrows: shortcuts.run(.key(key), on: hid)
+            case .media: shortcuts.run(.consumer(ConsumerReport(key: media)), on: hid)
             }
         }
 
         private func _back() {
             screen.touched()
             switch backMode {
-            case .escape: hid.sendKeyboard(KeyboardReport(keys: [.escape]))
-            case .back: hid.sendConsumer(.acBack)
+            case .escape: shortcuts.run(.key(.escape), on: hid)
+            case .back: shortcuts.run(.consumer(.acBack), on: hid)
             case .commandLeft: shortcuts.run(.command(.leftArrow), on: hid)
-            }
-        }
-
-        private func _backEnded() {
-            switch backMode {
-            case .escape: hid.sendKeyboard(.zero)
-            case .back: hid.sendConsumer(.zero)
-            case .commandLeft: break
             }
         }
 
@@ -359,6 +344,11 @@
             case .shrink: shortcuts.run(.globe(.f), on: hid)
             case .minimize: shortcuts.run(.command(.m), on: hid)
             }
+        }
+
+        private func _tap(_ key: ConsumerKey) {
+            screen.touched()
+            shortcuts.run(.consumer(ConsumerReport(key: key)), on: hid)
         }
 
         private func _consumer(_ report: ConsumerReport) {

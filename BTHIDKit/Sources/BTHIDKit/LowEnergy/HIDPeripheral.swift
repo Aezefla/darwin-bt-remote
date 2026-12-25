@@ -48,7 +48,8 @@ public final class HIDPeripheral: NSObject, ObservableObject {
     /// replayed on reads + new subscriptions
     private var cachedReports: [UInt8: Data]
 
-    private var pendingBroadcast: (Data, CBMutableCharacteristic)?
+    private var pendingBroadcasts: [(Data, CBMutableCharacteristic)] = []
+    private static let maxPendingBroadcasts = 128
 
     public init(profile: any HIDProfile) {
         self.profile = profile
@@ -93,7 +94,7 @@ public final class HIDPeripheral: NSObject, ObservableObject {
         isAdvertising = false
         isHIDServiceAdded = false
         isReadyToSendNotification = true
-        pendingBroadcast = nil
+        pendingBroadcasts.removeAll()
         batteryServiceObj = nil
         deviceInfoServiceObj = nil
         hidServiceObj = nil
@@ -353,26 +354,36 @@ public final class HIDPeripheral: NSObject, ObservableObject {
         let recipients = activeRecipients()
         guard !recipients.isEmpty else { return false }
         if !isReadyToSendNotification {
-            pendingBroadcast = (data, char)
+            _enqueue(data, char)
             return false
         }
         let accepted = pManager.updateValue(data, for: char, onSubscribedCentrals: recipients)
         if !accepted {
             isReadyToSendNotification = false
-            pendingBroadcast = (data, char)
+            _enqueue(data, char)
         }
         return accepted
     }
 
-    private func drainPendingBroadcast() {
-        guard let (data, char) = pendingBroadcast, let pManager else { return }
-        pendingBroadcast = nil
+    /// keeps every report in order: a lost key release leaves the key stuck on the host
+    private func _enqueue(_ data: Data, _ char: CBMutableCharacteristic) {
+        if pendingBroadcasts.count >= Self.maxPendingBroadcasts { pendingBroadcasts.removeFirst() }
+        pendingBroadcasts.append((data, char))
+    }
+
+    private func drainPendingBroadcasts() {
+        guard let pManager else { return }
         let recipients = activeRecipients()
-        guard !recipients.isEmpty else { return }
-        let accepted = pManager.updateValue(data, for: char, onSubscribedCentrals: recipients)
-        if !accepted {
-            isReadyToSendNotification = false
-            pendingBroadcast = (data, char)
+        guard !recipients.isEmpty else {
+            pendingBroadcasts.removeAll()
+            return
+        }
+        while let (data, char) = pendingBroadcasts.first {
+            guard pManager.updateValue(data, for: char, onSubscribedCentrals: recipients) else {
+                isReadyToSendNotification = false
+                return
+            }
+            pendingBroadcasts.removeFirst()
         }
     }
 
@@ -507,12 +518,16 @@ extension HIDPeripheral: @preconcurrency CBPeripheralManagerDelegate {
         } else {
             subscribedCentrals[central.identifier] = chars
         }
-        if subscribedCentrals.isEmpty { profile.disconnect() }
+        if subscribedCentrals.isEmpty {
+            pendingBroadcasts.removeAll()
+            isReadyToSendNotification = true
+            profile.disconnect()
+        }
     }
 
     public func peripheralManagerIsReady(toUpdateSubscribers peripheral: CBPeripheralManager) {
         isReadyToSendNotification = true
-        drainPendingBroadcast()
+        drainPendingBroadcasts()
     }
 
     public func peripheralManager(_ peripheral: CBPeripheralManager, didReceiveRead request: CBATTRequest) {

@@ -7,10 +7,13 @@ struct PressGesture: ViewModifier {
     let onPress: () -> Void
     let onRelease: () -> Void
     @Binding var pressed: Bool
+    /// resets even when the system cancels the touch, which skips `onEnded`
+    @GestureState private var isTouching = false
 
     func body(content: Content) -> some View {
         content.gesture(
             DragGesture(minimumDistance: 0)
+                .updating($isTouching) { _, state, _ in state = true }
                 .onChanged { _ in
                     if !pressed {
                         pressed = true
@@ -18,11 +21,16 @@ struct PressGesture: ViewModifier {
                         onPress()
                     }
                 }
-                .onEnded { _ in
-                    pressed = false
-                    onRelease()
-                }
+                .onEnded { _ in _release() }
         )
+        .onChange(of: isTouching) { if !$0 { _release() } }
+        .onDisappear { _release() }
+    }
+
+    private func _release() {
+        guard pressed else { return }
+        pressed = false
+        onRelease()
     }
 }
 
