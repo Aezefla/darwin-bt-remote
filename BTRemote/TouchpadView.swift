@@ -5,12 +5,12 @@
     /// 1-finger drag: moves
     /// 1-finger tap: left-clicks
     /// 2-finger tap: right-clicks
-    /// 2-finger drag: scrolls
+    /// 2-finger drag: scrolls vertically or horizontally
     struct TouchpadView: UIViewRepresentable {
         var moveSensitivity: CGFloat
         var scrollSensitivity: CGFloat
         var onMove: (Int8, Int8) -> Void
-        var onScroll: (Int8) -> Void
+        var onScroll: (Int8, Int8) -> Void
         var onLeftClick: () -> Void
         var onRightClick: () -> Void
 
@@ -61,12 +61,11 @@
             var moveSensitivity: CGFloat = 1
             var scrollSensitivity: CGFloat = 1
             var onMove: (Int8, Int8) -> Void = { _, _ in }
-            var onScroll: (Int8) -> Void = { _ in }
+            var onScroll: (Int8, Int8) -> Void = { _, _ in }
             var onLeftClick: () -> Void = {}
             var onRightClick: () -> Void = {}
 
-            private var scrollAccumulator: CGFloat = 0
-            private let scrollStep: CGFloat = 6
+            private var scrollTracker = ScrollTracker()
 
             @objc func handleMove(_ pan: UIPanGestureRecognizer) {
                 guard let view = pan.view else { return }
@@ -77,15 +76,11 @@
 
             @objc func handleScroll(_ pan: UIPanGestureRecognizer) {
                 guard let view = pan.view else { return }
-                if pan.state == .began { scrollAccumulator = 0 }
-                scrollAccumulator += pan.translation(in: view).y
+                if pan.state == .began { scrollTracker.reset() }
+                let t = pan.translation(in: view)
                 pan.setTranslation(.zero, in: view)
-                let step = scrollStep / max(scrollSensitivity, 0.1)
-                while abs(scrollAccumulator) >= step {
-                    // drag up: scroll up (positive wheel)
-                    onScroll(scrollAccumulator > 0 ? -1 : 1)
-                    scrollAccumulator -= scrollAccumulator > 0 ? step : -step
-                }
+                let (wheel, horizontal) = scrollTracker.add(t, sensitivity: scrollSensitivity)
+                if wheel != 0 || horizontal != 0 { onScroll(wheel, horizontal) }
             }
 
             @objc func handleLeft() {

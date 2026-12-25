@@ -45,8 +45,8 @@ struct HIDInput {
         sendMouse(MouseReport(dX: dx, dY: dy))
     }
 
-    func scroll(_ wheel: Int8) {
-        sendMouse(MouseReport(wheel: wheel))
+    func scroll(_ wheel: Int8, pan: Int8 = 0) {
+        sendMouse(MouseReport(wheel: wheel, pan: pan))
         sendMouse(.zero)
     }
 

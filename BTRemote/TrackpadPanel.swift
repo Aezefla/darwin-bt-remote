@@ -28,7 +28,7 @@ struct TrackpadPanel: View {
                     moveSensitivity: touchpadSensitivity,
                     scrollSensitivity: scrollSensitivity,
                     onMove: { hid.move(dx: $0, dy: $1) },
-                    onScroll: { hid.scroll($0) },
+                    onScroll: { hid.scroll($0, pan: $1) },
                     onLeftClick: { Haptics.tap(); hid.click(.left) },
                     onRightClick: { Haptics.tap(); hid.click(.right) }
                 )

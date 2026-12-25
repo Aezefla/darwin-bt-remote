@@ -1,0 +1,33 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate project
+        env:
+          CI_PRIMARY_REPOSITORY_PATH: ${{ github.workspace }}
+        run: ci_scripts/ci_post_clone.sh
+
+      - name: Build
+        run: |
+          xcodebuild -project BTRemote.xcodeproj -scheme BTRemote -configuration Release \
+            -sdk iphoneos -destination "generic/platform=iOS" \
+            -derivedDataPath .build/DerivedData CODE_SIGNING_ALLOWED=NO build
+          mkdir -p .build/Payload
+          cp -R .build/DerivedData/Build/Products/Release-iphoneos/BTRemote.app .build/Payload/
+          cd .build && zip -qry ../BTRemote.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BTRemote-ipa
+          path: BTRemote.ipa
+          if-no-files-found: error
