@@ -5,6 +5,7 @@
     enum SystemShortcut {
         case key(Keycode)
         case consumer(ConsumerReport)
+        case doubleConsumer(ConsumerReport)
         case command(Keycode)
         case globe(Keycode)
     }
@@ -12,8 +13,6 @@
     /// plays shortcuts one after another, slowly enough for the device to see each key
     @MainActor
     final class ShortcutRunner: ObservableObject {
-        private static let step: UInt64 = 50_000_000
-
         private var last: Task<Void, Never>?
 
         func run(_ shortcut: SystemShortcut, on hid: HIDInput) {
@@ -27,7 +26,15 @@
                     hid.sendKeyboard(.zero)
                 case let .consumer(report):
                     hid.sendConsumer(report)
-                    await Self.pause()
+                    await Self.pause(80)
+                    hid.sendConsumer(.zero)
+                case let .doubleConsumer(report):
+                    hid.sendConsumer(report)
+                    await Self.pause(80)
+                    hid.sendConsumer(.zero)
+                    await Self.pause(80)
+                    hid.sendConsumer(report)
+                    await Self.pause(80)
                     hid.sendConsumer(.zero)
                 case let .command(key):
                     hid.sendKeyboard(KeyboardReport(modifiers: .leftGUI))
@@ -50,8 +57,8 @@
             }
         }
 
-        private static func pause() async {
-            try? await Task.sleep(nanoseconds: step)
+        private static func pause(_ milliseconds: UInt64 = 50) async {
+            try? await Task.sleep(nanoseconds: milliseconds * 1_000_000)
         }
     }
 #endif

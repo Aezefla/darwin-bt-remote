@@ -3672,6 +3672,74 @@
           }
         }
       }
+    },
+    "cinema.home_button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home button"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botón de inicio"
+          }
+        }
+      }
+    },
+    "cinema.window_switcher": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App switcher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selector de apps"
+          }
+        }
+      }
+    },
+    "cinema.back_swipe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe from the edge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslizar desde el borde"
+          }
+        }
+      }
+    },
+    "cinema.test_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app you use on the iPad, then tap each option until one works. It stays selected."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre en el iPad la app que uses y toca cada opción hasta que una funcione. Se queda elegida la última que toques."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

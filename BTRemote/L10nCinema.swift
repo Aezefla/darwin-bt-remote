@@ -3,6 +3,22 @@ import SwiftUI
 
 extension L10n {
     enum Cinema {
+        static var homeButton: LocalizedStringKey {
+            "cinema.home_button"
+        }
+
+        static var windowSwitcher: LocalizedStringKey {
+            "cinema.window_switcher"
+        }
+
+        static var backSwipe: LocalizedStringKey {
+            "cinema.back_swipe"
+        }
+
+        static var testHint: LocalizedStringKey {
+            "cinema.test_hint"
+        }
+
         static var shrink: LocalizedStringKey {
             "cinema.shrink"
         }

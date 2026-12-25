@@ -9,10 +9,12 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.back
-        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.command
-        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.shrink
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.edgeSwipe
+        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.menu
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.switcher
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
+        @StateObject private var link = MouseLink()
+        @StateObject private var shortcuts = ShortcutRunner()
         @State private var showsAdvanced = false
 
         var body: some View {
@@ -40,19 +42,9 @@
                             Text(L10n.Cinema.skipArrows).tag(SkipMode.arrows)
                             Text(L10n.Cinema.skipMedia).tag(SkipMode.media)
                         }
-                        Picker(L10n.Cinema.backButton, selection: $backMode) {
-                            Text(L10n.Cinema.backEscape).tag(BackMode.escape)
-                            Text(L10n.Cinema.backNavigation).tag(BackMode.back)
-                            Text(verbatim: "⌘ ←").tag(BackMode.commandLeft)
-                        }
-                        Picker(L10n.Remote.home, selection: $homeMode) {
-                            Text(verbatim: "⌘ H").tag(HomeMode.command)
-                            Text(verbatim: "🌐 H").tag(HomeMode.globe)
-                        }
-                        Picker(L10n.Cinema.shrink, selection: $windowMode) {
-                            Text(L10n.Cinema.windowShrink).tag(WindowMode.shrink)
-                            Text(L10n.Cinema.windowMinimize).tag(WindowMode.minimize)
-                        }
+                        tester(L10n.Remote.home, $homeMode, { $0.label }) { actions.home($0) }
+                        tester(L10n.Cinema.shrink, $windowMode, { $0.label }) { actions.window($0) }
+                        tester(L10n.Cinema.backButton, $backMode, { $0.label }) { actions.back($0) }
                     }
                     Section(footer: Text(L10n.Cinema.advancedHint)) {
                         Button { showsAdvanced = true } label: {
@@ -69,6 +61,7 @@
                 }
             }
             .navigationViewStyle(.stack)
+            .onAppear { link.hid = hid }
             .tint(CinemaStyle.accent)
             .sheet(isPresented: $showsAdvanced) {
                 VStack(spacing: 0) {
@@ -83,6 +76,25 @@
                     ContentView()
                 }
                 .tint(CinemaStyle.accent)
+            }
+        }
+
+        private var actions: RemoteActions {
+            RemoteActions(hid: hid, shortcuts: shortcuts, link: link)
+        }
+
+        private func tester<Mode: RawRepresentable & CaseIterable & Hashable>(
+            _ title: LocalizedStringKey, _ selection: Binding<Mode>,
+            _ label: @escaping (Mode) -> LocalizedStringKey, _ perform: @escaping (Mode) -> Void
+        ) -> some View where Mode.RawValue == String {
+            NavigationLink {
+                ButtonTesterView(title: title, label: label, selection: selection, perform: perform)
+            } label: {
+                HStack {
+                    Text(title)
+                    Spacer()
+                    Text(label(selection.wrappedValue)).foregroundColor(.secondary)
+                }
             }
         }
 

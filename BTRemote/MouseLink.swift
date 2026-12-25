@@ -13,6 +13,7 @@
         private var momentum: ScrollMomentum?
         private var displayLink: CADisplayLink?
         private var blockedFrames = 0
+        private var swipe: Task<Void, Never>?
 
         func move(dX: Int, dY: Int) {
             queue.add(dX: dX, dY: dY)
@@ -37,6 +38,26 @@
         func click(_ button: MouseButtons) {
             press(button)
             release(button)
+        }
+
+        /// pushes the pointer to the left edge, then drags inwards, like the back gesture
+        func swipeFromLeftEdge() {
+            guard swipe == nil else { return }
+            stopCoasting()
+            swipe = Task {
+                defer { swipe = nil }
+                for _ in 0 ..< 16 {
+                    move(dX: -127, dY: 0)
+                    try? await Task.sleep(nanoseconds: 17_000_000)
+                }
+                press(.left)
+                try? await Task.sleep(nanoseconds: 60_000_000)
+                for _ in 0 ..< 16 {
+                    move(dX: 45, dY: 0)
+                    try? await Task.sleep(nanoseconds: 17_000_000)
+                }
+                release(.left)
+            }
         }
 
         func coast(_ momentum: ScrollMomentum?) {

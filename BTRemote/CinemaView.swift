@@ -8,21 +8,6 @@
         case arrows, media
     }
 
-    /// what the back button sends, since apps disagree
-    enum BackMode: String, CaseIterable {
-        case escape, back, commandLeft
-    }
-
-    /// how to leave the app
-    enum HomeMode: String, CaseIterable {
-        case command, globe
-    }
-
-    /// what the shrink button does to the front window
-    enum WindowMode: String, CaseIterable {
-        case shrink, minimize
-    }
-
     enum CinemaStyle {
         static let accent = Color(red: 1, green: 0.72, blue: 0.35)
         static let button = Color.white.opacity(0.11)
@@ -51,9 +36,9 @@
         @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSpeed = AppSettings.defaultScrollSensitivity
         @AppStorage(AppSettings.scrollInertiaKey) private var inertia = true
         @AppStorage(AppSettings.skipModeKey) private var skipMode = SkipMode.arrows
-        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.back
-        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.command
-        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.shrink
+        @AppStorage(AppSettings.backModeKey) private var backMode = BackMode.edgeSwipe
+        @AppStorage(AppSettings.homeModeKey) private var homeMode = HomeMode.menu
+        @AppStorage(AppSettings.windowModeKey) private var windowMode = WindowMode.switcher
         @AppStorage(AppSettings.hasUsedPadKey) private var hasUsedPad = false
         @AppStorage(HIDSettings.advertisedNameKey) private var advertisedName = L10n.Bluetooth.advertisedName
         @StateObject private var link = MouseLink()
@@ -321,29 +306,23 @@
             }
         }
 
+        private var actions: RemoteActions {
+            RemoteActions(hid: hid, shortcuts: shortcuts, link: link)
+        }
+
         private func _back() {
             screen.touched()
-            switch backMode {
-            case .escape: shortcuts.run(.key(.escape), on: hid)
-            case .back: shortcuts.run(.consumer(.acBack), on: hid)
-            case .commandLeft: shortcuts.run(.command(.leftArrow), on: hid)
-            }
+            actions.back(backMode)
         }
 
         private func _home() {
             screen.touched()
-            switch homeMode {
-            case .command: shortcuts.run(.command(.h), on: hid)
-            case .globe: shortcuts.run(.globe(.h), on: hid)
-            }
+            actions.home(homeMode)
         }
 
         private func _shrink() {
             screen.touched()
-            switch windowMode {
-            case .shrink: shortcuts.run(.globe(.f), on: hid)
-            case .minimize: shortcuts.run(.command(.m), on: hid)
-            }
+            actions.window(windowMode)
         }
 
         private func _tap(_ key: ConsumerKey) {
