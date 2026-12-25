@@ -8,9 +8,19 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Select newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -z "$xcode" ] || sudo xcode-select -s "$xcode"
+          xcodebuild -version
 
       - name: Generate project
         env:
@@ -28,6 +38,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BTRemote-ipa
+          name: BTRemote-ipa-${{ matrix.runner }}
           path: BTRemote.ipa
           if-no-files-found: error
