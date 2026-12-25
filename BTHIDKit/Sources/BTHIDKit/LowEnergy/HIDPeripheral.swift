@@ -110,6 +110,11 @@ public final class HIDPeripheral: NSObject, ObservableObject {
         centralObjects.removeAll()
     }
 
+    /// false while the system queue is full, when a new report would replace the pending one
+    public var canSend: Bool {
+        isReadyToSendNotification
+    }
+
     public func send(_ id: UInt8, _ data: Data) {
         broadcast(data, reportID: id)
         if id == identity.boot?.keyboard {

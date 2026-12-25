@@ -13,6 +13,7 @@ struct HIDInput {
     let isConnected: Bool
     let activeError: String?
     let batteryLevel: UInt8
+    var canSend: @MainActor () -> Bool = { true }
 
     func sendMouse(_ report: MouseReport) {
         send(ReportID.mouse.rawValue, report.data)
@@ -115,7 +116,8 @@ extension HIDInput {
             isActive: lowEnergy.isHIDServiceAdded,
             isConnected: lowEnergy.connectedCentrals.contains { !lowEnergy.inactiveCentrals.contains($0) } || !central.connected.isEmpty,
             activeError: lowEnergy.lastError ?? central.lastError,
-            batteryLevel: lowEnergy.batteryLevel
+            batteryLevel: lowEnergy.batteryLevel,
+            canSend: { lowEnergy.canSend }
         )
     }
 }
@@ -125,10 +127,16 @@ extension EnvironmentValues {
 }
 
 enum Haptics {
+    #if os(iOS)
+        @MainActor
+        private static let generator = UIImpactFeedbackGenerator(style: .light)
+    #endif
+
     @MainActor
     static func tap() {
         #if os(iOS)
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            generator.impactOccurred()
+            generator.prepare()
         #endif
     }
 }

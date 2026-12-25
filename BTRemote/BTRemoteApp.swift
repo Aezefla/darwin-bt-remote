@@ -35,7 +35,7 @@ struct BTRemoteApp: App {
     var body: some Scene {
         WindowGroup {
             #if os(iOS)
-                ContentView()
+                CinemaView()
                     .environmentObject(lowEnergy)
                     .environmentObject(central)
                     .environmentObject(deviceNames)

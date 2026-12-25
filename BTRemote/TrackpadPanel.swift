@@ -5,7 +5,10 @@ struct TrackpadPanel: View {
 
     @AppStorage(AppSettings.touchpadSensitivityKey) private var touchpadSensitivity = AppSettings.defaultPointerSensitivity
     @AppStorage(AppSettings.scrollSensitivityKey) private var scrollSensitivity = AppSettings.defaultScrollSensitivity
-    #if os(macOS)
+    #if os(iOS)
+        @AppStorage(AppSettings.scrollInertiaKey) private var scrollInertia = true
+        @StateObject private var link = MouseLink()
+    #else
         @State private var dragOffset: CGSize = .zero
     #endif
 
@@ -25,13 +28,12 @@ struct TrackpadPanel: View {
             RoundedRectangle(cornerRadius: 12).fill(groupFill)
             #if os(iOS)
                 TouchpadView(
+                    link: link,
                     moveSensitivity: touchpadSensitivity,
                     scrollSensitivity: scrollSensitivity,
-                    onMove: { hid.move(dx: $0, dy: $1) },
-                    onScroll: { hid.scroll($0, pan: $1) },
-                    onLeftClick: { Haptics.tap(); hid.click(.left) },
-                    onRightClick: { Haptics.tap(); hid.click(.right) }
+                    coasts: scrollInertia
                 )
+                .onAppear { link.hid = hid }
             #endif
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -74,12 +76,28 @@ struct TrackpadPanel: View {
 
     private func mouseButton(_ button: MouseButtons, _ label: LocalizedStringKey) -> some View {
         HoldButton(
-            onPress: { hid.sendMouse(MouseReport(buttons: button)) },
-            onRelease: { hid.sendMouse(.zero) },
+            onPress: { _press(button) },
+            onRelease: { _release(button) },
             background: { RoundedRectangle(cornerRadius: 12).fill(groupFill) },
             label: { Color.clear }
         )
         .accessibilityLabel(label)
+    }
+
+    private func _press(_ button: MouseButtons) {
+        #if os(iOS)
+            link.press(button)
+        #else
+            hid.sendMouse(MouseReport(buttons: button))
+        #endif
+    }
+
+    private func _release(_ button: MouseButtons) {
+        #if os(iOS)
+            link.release(button)
+        #else
+            hid.sendMouse(.zero)
+        #endif
     }
 
     private func scrollButton(_ icon: String, _ label: LocalizedStringKey, _ wheel: Int8) -> some View {

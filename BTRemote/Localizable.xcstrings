@@ -9,6 +9,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not Now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state": "translated",
             "value": "Scan"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state": "translated",
             "value": "Start Advertising"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer visible"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop Advertising"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de ser visible"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state": "translated",
             "value": "Stop Scanning"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener búsqueda"
+          }
         }
       }
     },
@@ -82,6 +124,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth Remote"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth Remote"
@@ -97,6 +145,12 @@
             "state": "translated",
             "value": "Level"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel"
+          }
         }
       }
     },
@@ -104,6 +158,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BTRemote"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "BTRemote"
@@ -119,6 +179,12 @@
             "state": "translated",
             "value": "BTRemote"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BTRemote"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keyboard and Mouse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclado y ratón"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state": "translated",
             "value": "Off"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado"
+          }
         }
       }
     },
@@ -151,6 +229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado"
           }
         }
       }
@@ -163,6 +247,12 @@
             "state": "translated",
             "value": "Resetting"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciando"
+          }
         }
       }
     },
@@ -173,6 +263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not Authorized"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin permiso"
           }
         }
       }
@@ -185,6 +281,12 @@
             "state": "translated",
             "value": "Unavailable"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible"
+          }
         }
       }
     },
@@ -195,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
           }
         }
       }
@@ -207,6 +315,12 @@
             "state": "translated",
             "value": "Unsupported"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No compatible"
+          }
         }
       }
     },
@@ -217,6 +331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar"
           }
         }
       }
@@ -229,6 +349,12 @@
             "state": "translated",
             "value": "Disconnect"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar"
+          }
         }
       }
     },
@@ -239,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No paired devices."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay dispositivos enlazados."
           }
         }
       }
@@ -251,6 +383,12 @@
             "state": "translated",
             "value": "Pair your target device with the button below, or from System Settings."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlaza tu dispositivo con el botón de abajo o desde Ajustes del Sistema."
+          }
         }
       }
     },
@@ -261,6 +399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pair New Device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlazar dispositivo nuevo"
           }
         }
       }
@@ -273,6 +417,12 @@
             "state": "translated",
             "value": "BT Remote will appear as a keyboard or mouse on the device you pair."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BT Remote aparecerá como teclado o ratón en el dispositivo que enlaces."
+          }
         }
       }
     },
@@ -283,6 +433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pair BT Remote"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlazar BT Remote"
           }
         }
       }
@@ -295,6 +451,12 @@
             "state": "translated",
             "value": "Ready"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
         }
       }
     },
@@ -305,6 +467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refresh"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
           }
         }
       }
@@ -317,6 +485,12 @@
             "state": "translated",
             "value": "HID Service"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio HID"
+          }
         }
       }
     },
@@ -327,6 +501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect to %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar con %@"
           }
         }
       }
@@ -339,6 +519,12 @@
             "state": "translated",
             "value": "✓ indicates the device is connected."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ indica que el dispositivo está conectado."
+          }
         }
       }
     },
@@ -349,6 +535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disconnect from %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar de %@"
           }
         }
       }
@@ -361,6 +553,12 @@
             "state": "translated",
             "value": "No devices found."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado dispositivos."
+          }
         }
       }
     },
@@ -371,6 +569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inactive"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactivo"
           }
         }
       }
@@ -383,6 +587,12 @@
             "state": "translated",
             "value": "Not Subscribed"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin suscripción"
+          }
         }
       }
     },
@@ -390,6 +600,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d dBm"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%d dBm"
@@ -405,6 +621,12 @@
             "state": "translated",
             "value": "Unknown"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
+          }
         }
       }
     },
@@ -415,6 +637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Advertisement"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuncio"
           }
         }
       }
@@ -427,6 +655,12 @@
             "state": "translated",
             "value": "Connectable"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se puede conectar"
+          }
         }
       }
     },
@@ -437,6 +671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo"
           }
         }
       }
@@ -449,6 +689,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
         }
       }
     },
@@ -459,6 +705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Identifier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificador"
           }
         }
       }
@@ -471,6 +723,12 @@
             "state": "translated",
             "value": "Information"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información"
+          }
         }
       }
     },
@@ -481,6 +739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manufacturer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fabricante"
           }
         }
       }
@@ -493,6 +757,12 @@
             "state": "translated",
             "value": "Name"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
         }
       }
     },
@@ -503,6 +773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Advertised Services"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicios anunciados"
           }
         }
       }
@@ -515,6 +791,12 @@
             "state": "translated",
             "value": "Signal"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Señal"
+          }
         }
       }
     },
@@ -525,6 +807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device Information"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información del dispositivo"
           }
         }
       }
@@ -537,6 +825,12 @@
             "state": "translated",
             "value": "TX Power"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potencia de emisión"
+          }
         }
       }
     },
@@ -547,6 +841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not capture input. Allow BT Remote in Accessibility and Input Monitoring, then try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido capturar la entrada. Autoriza BT Remote en Accesibilidad y Monitorización de entrada, y vuelve a intentarlo."
           }
         }
       }
@@ -559,6 +859,12 @@
             "state": "translated",
             "value": "Enable Direct Input to use the device with your current keyboard and mouse."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa la entrada directa para usar el dispositivo con tu teclado y ratón actuales."
+          }
         }
       }
     },
@@ -569,6 +875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New device connected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo dispositivo conectado"
           }
         }
       }
@@ -581,6 +893,12 @@
             "state": "translated",
             "value": "Enable"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar"
+          }
         }
       }
     },
@@ -591,6 +909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect a hardware keyboard or trackpad to use Direct Input."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta un teclado o trackpad físico para usar la entrada directa."
           }
         }
       }
@@ -603,6 +927,12 @@
             "state": "translated",
             "value": "Open Settings"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
         }
       }
     },
@@ -613,6 +943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direct Input needs Accessibility access to capture your current keyboard and mouse. Allow this application in System Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La entrada directa necesita acceso de Accesibilidad para capturar tu teclado y ratón. Autoriza esta app en Ajustes del Sistema."
           }
         }
       }
@@ -625,6 +961,12 @@
             "state": "translated",
             "value": "Allow Accessibility access"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir acceso de Accesibilidad"
+          }
         }
       }
     },
@@ -635,6 +977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Press ⌃ + ⌥ (control + option) to release capture."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa ⌃ + ⌥ (control + opción) para dejar de capturar."
           }
         }
       }
@@ -647,6 +995,12 @@
             "state": "translated",
             "value": "Direct Input"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada directa"
+          }
         }
       }
     },
@@ -654,6 +1008,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Alt"
@@ -669,6 +1029,12 @@
             "state": "translated",
             "value": "Alt Gr"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt Gr"
+          }
         }
       }
     },
@@ -679,6 +1045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backspace"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
           }
         }
       }
@@ -691,6 +1063,12 @@
             "state": "translated",
             "value": "Arrow keys"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flechas"
+          }
         }
       }
     },
@@ -702,6 +1080,12 @@
             "state": "translated",
             "value": "Clear"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
         }
       }
     },
@@ -709,6 +1093,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ctrl"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ctrl"
@@ -724,6 +1114,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
         }
       }
     },
@@ -734,6 +1130,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Down"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abajo"
           }
         }
       }
@@ -746,6 +1148,12 @@
             "state": "translated",
             "value": "Enter"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intro"
+          }
         }
       }
     },
@@ -753,6 +1161,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esc"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "esc"
@@ -768,6 +1182,12 @@
             "state": "translated",
             "value": "Left"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda"
+          }
         }
       }
     },
@@ -779,6 +1199,12 @@
             "state": "translated",
             "value": "Live typing"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir en directo"
+          }
         }
       }
     },
@@ -786,6 +1212,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meta"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Meta"
@@ -801,6 +1233,12 @@
             "state": "translated",
             "value": "PrtSc"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrtSc"
+          }
         }
       }
     },
@@ -811,6 +1249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type to send to the device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe para enviarlo"
           }
         }
       }
@@ -823,6 +1267,12 @@
             "state": "translated",
             "value": "Right"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha"
+          }
         }
       }
     },
@@ -833,6 +1283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
           }
         }
       }
@@ -845,6 +1301,12 @@
             "state": "translated",
             "value": "Shift"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayúsculas"
+          }
         }
       }
     },
@@ -855,6 +1317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Space"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio"
           }
         }
       }
@@ -867,6 +1335,12 @@
             "state": "translated",
             "value": "Tab"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabulador"
+          }
         }
       }
     },
@@ -878,6 +1352,12 @@
             "state": "translated",
             "value": "Up"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba"
+          }
         }
       }
     },
@@ -885,6 +1365,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Caps"
@@ -900,6 +1386,12 @@
             "state": "translated",
             "value": "Num"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Num"
+          }
         }
       }
     },
@@ -907,6 +1399,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Scroll"
@@ -922,6 +1420,12 @@
             "state": "translated",
             "value": "Forward"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanzar"
+          }
         }
       }
     },
@@ -932,6 +1436,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenciar"
           }
         }
       }
@@ -944,6 +1454,12 @@
             "state": "translated",
             "value": "Play or Pause"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir o pausar"
+          }
         }
       }
     },
@@ -954,6 +1470,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rewind"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retroceder"
           }
         }
       }
@@ -966,6 +1488,12 @@
             "state": "translated",
             "value": "Volume Down"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajar volumen"
+          }
         }
       }
     },
@@ -976,6 +1504,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volume Up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir volumen"
           }
         }
       }
@@ -988,6 +1522,12 @@
             "state": "translated",
             "value": "Left"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierdo"
+          }
         }
       }
     },
@@ -998,6 +1538,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Middle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Central"
           }
         }
       }
@@ -1010,6 +1556,12 @@
             "state": "translated",
             "value": "Right"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecho"
+          }
         }
       }
     },
@@ -1020,6 +1572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scroll Down"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar abajo"
           }
         }
       }
@@ -1032,6 +1590,12 @@
             "state": "translated",
             "value": "Scroll Up"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar arriba"
+          }
         }
       }
     },
@@ -1042,6 +1606,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
           }
         }
       }
@@ -1054,6 +1624,12 @@
             "state": "translated",
             "value": "Channel Down"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canal anterior"
+          }
         }
       }
     },
@@ -1064,6 +1640,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Channel Up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canal siguiente"
           }
         }
       }
@@ -1076,6 +1658,12 @@
             "state": "translated",
             "value": "Closed Captions"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtítulos"
+          }
         }
       }
     },
@@ -1086,6 +1674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Down"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abajo"
           }
         }
       }
@@ -1098,6 +1692,12 @@
             "state": "translated",
             "value": "Home"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio"
+          }
         }
       }
     },
@@ -1108,6 +1708,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Left"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda"
           }
         }
       }
@@ -1120,6 +1726,12 @@
             "state": "translated",
             "value": "Menu"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menú"
+          }
         }
       }
     },
@@ -1130,6 +1742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect a device in Setup to start."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta un dispositivo en Conexión para empezar."
           }
         }
       }
@@ -1142,6 +1760,12 @@
             "state": "translated",
             "value": "Not Connected"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión"
+          }
         }
       }
     },
@@ -1152,6 +1776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Setup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Conexión"
           }
         }
       }
@@ -1164,6 +1794,12 @@
             "state": "translated",
             "value": "Power"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encendido"
+          }
         }
       }
     },
@@ -1174,6 +1810,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Right"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha"
           }
         }
       }
@@ -1186,6 +1828,12 @@
             "state": "translated",
             "value": "Select"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar"
+          }
         }
       }
     },
@@ -1196,6 +1844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba"
           }
         }
       }
@@ -1208,6 +1862,12 @@
             "state": "translated",
             "value": "Battery"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batería"
+          }
         }
       }
     },
@@ -1218,6 +1878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión"
           }
         }
       }
@@ -1230,6 +1896,12 @@
             "state": "translated",
             "value": "Devices"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos"
+          }
         }
       }
     },
@@ -1240,6 +1912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direct Input"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada directa"
           }
         }
       }
@@ -1252,6 +1930,12 @@
             "state": "translated",
             "value": "Last Error"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último error"
+          }
         }
       }
     },
@@ -1262,6 +1946,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paired Devices"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos enlazados"
           }
         }
       }
@@ -1274,6 +1964,12 @@
             "state": "translated",
             "value": "Status"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado"
+          }
         }
       }
     },
@@ -1284,6 +1980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transport Compatibility"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilidad de transporte"
           }
         }
       }
@@ -1296,6 +1998,12 @@
             "state": "translated",
             "value": "Advanced"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanzado"
+          }
         }
       }
     },
@@ -1306,6 +2014,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start advertising on launch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible al abrir la app"
           }
         }
       }
@@ -1318,6 +2032,12 @@
             "state": "translated",
             "value": "Advertise as a Bluetooth device automatically when the app opens."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El iPhone se hace visible por Bluetooth automáticamente al abrir la app."
+          }
         }
       }
     },
@@ -1328,6 +2048,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión"
           }
         }
       }
@@ -1340,6 +2066,12 @@
             "state": "translated",
             "value": "Developer Mode"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de desarrollador"
+          }
         }
       }
     },
@@ -1350,6 +2082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Force Service Changed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forzar redetección de servicios"
           }
         }
       }
@@ -1362,6 +2100,12 @@
             "state": "translated",
             "value": "Force a connected device to re-detect services as a workaround for stale GATT cache. Required for initial pairing with Android devices."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obliga al dispositivo conectado a volver a detectar los servicios si guarda datos antiguos. Es necesario para el primer enlace con Android."
+          }
         }
       }
     },
@@ -1372,6 +2116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer"
           }
         }
       }
@@ -1384,6 +2134,12 @@
             "state": "translated",
             "value": "Reset all settings? This cannot be undone."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Restablecer todos los ajustes? No se puede deshacer."
+          }
         }
       }
     },
@@ -1394,6 +2150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scroll speed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de desplazamiento"
           }
         }
       }
@@ -1406,6 +2168,12 @@
             "state": "translated",
             "value": "Source Code"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente"
+          }
         }
       }
     },
@@ -1416,6 +2184,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tracking speed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad del puntero"
           }
         }
       }
@@ -1428,6 +2202,12 @@
             "state": "translated",
             "value": "Trackpad"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel táctil"
+          }
         }
       }
     },
@@ -1438,6 +2218,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "✓ indicates the device is active and subscribed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ indica que el dispositivo está activo y suscrito."
           }
         }
       }
@@ -1450,6 +2236,12 @@
             "state": "translated",
             "value": "Bluetooth must be on to proceed. Enable it and try again."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa el Bluetooth para continuar y vuelve a intentarlo."
+          }
         }
       }
     },
@@ -1460,6 +2252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn On Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa el Bluetooth"
           }
         }
       }
@@ -1472,6 +2270,12 @@
             "state": "translated",
             "value": "Bluetooth Classic Guide"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía de Bluetooth clásico"
+          }
         }
       }
     },
@@ -1482,6 +2286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Under Paired Devices, click \"Pair New Device\", or pair from System Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Dispositivos enlazados, pulsa «Enlazar dispositivo nuevo» o enlázalo desde Ajustes del Sistema."
           }
         }
       }
@@ -1494,6 +2304,12 @@
             "state": "translated",
             "value": "Select the device you want to use in the window that appears. Make sure the target device is discoverable by going to the Bluetooth screen on the target device."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el dispositivo en la ventana que aparece. Para que se pueda encontrar, abre su pantalla de Bluetooth."
+          }
         }
       }
     },
@@ -1504,6 +2320,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select \"Connect\" to establish a connection. You may need to wait a few seconds before it activates. Occasionally you may need to try again by clicking \"Connect\" a second time to activate a stable connection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa «Conectar». Puede tardar unos segundos en activarse. Si hace falta, pulsa «Conectar» otra vez."
           }
         }
       }
@@ -1516,6 +2338,12 @@
             "state": "translated",
             "value": "If the device still does not respond, remove the pairing on both this device and the target device, then pair again."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el dispositivo no responde, elimina el enlace en los dos dispositivos y vuelve a enlazarlos."
+          }
         }
       }
     },
@@ -1526,6 +2354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Advertised Name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre visible"
           }
         }
       }
@@ -1538,6 +2372,12 @@
             "state": "translated",
             "value": "The name other devices see. For best compatibility, keep it to 8 characters or fewer."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nombre que ven los demás dispositivos. Para mayor compatibilidad, usa 8 caracteres o menos."
+          }
         }
       }
     },
@@ -1548,6 +2388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due to platform limitations, the name of the target device cannot be displayed unless it has previously been paired with this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sistema no permite mostrar el nombre del otro dispositivo si no se ha enlazado antes con este."
           }
         }
       }
@@ -1560,6 +2406,12 @@
             "state": "translated",
             "value": "Connect from the target device"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar desde el otro dispositivo"
+          }
         }
       }
     },
@@ -1570,6 +2422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect from this application"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar desde esta app"
           }
         }
       }
@@ -1582,6 +2440,12 @@
             "state": "translated",
             "value": "You can find this guide at the top of the \"Setup\" tab."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienes esta guía en los ajustes de la app."
+          }
         }
       }
     },
@@ -1592,6 +2456,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple devices (same Apple Account)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos Apple (misma cuenta de Apple)"
           }
         }
       }
@@ -1604,6 +2474,12 @@
             "state": "translated",
             "value": "Tap \"Scan\" under Devices."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa «Buscar» en Dispositivos."
+          }
         }
       }
     },
@@ -1614,6 +2490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the device to connect. You may also identify a device by using the information button."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el dispositivo para conectarlo. El botón de información te ayuda a identificarlo."
           }
         }
       }
@@ -1626,6 +2508,12 @@
             "state": "translated",
             "value": "All other devices"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los demás dispositivos"
+          }
         }
       }
     },
@@ -1636,6 +2524,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ensure this application is open and advertising. You can check this in \"Status\" within the \"Setup\" tab."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja esta app abierta. El iPhone tiene que estar visible."
           }
         }
       }
@@ -1648,6 +2542,12 @@
             "state": "translated",
             "value": "On the target device, open Bluetooth settings and pair with \"%@\" or this device's Bluetooth name."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el otro dispositivo, abre los ajustes de Bluetooth y elige «%@» o el nombre de este iPhone."
+          }
         }
       }
     },
@@ -1658,6 +2558,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select \"Pair\" or \"Connect\" on the target device first, then confirm with \"Pair\" on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa primero «Enlazar» o «Conectar» en el otro dispositivo y confirma después con «Enlazar» en este."
           }
         }
       }
@@ -1670,6 +2576,12 @@
             "state": "translated",
             "value": "Help"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda"
+          }
         }
       }
     },
@@ -1680,6 +2592,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devices paired over iCloud will not show up in iOS Settings > Bluetooth."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los dispositivos enlazados por iCloud no aparecen en Ajustes > Bluetooth."
           }
         }
       }
@@ -1692,6 +2610,12 @@
             "state": "translated",
             "value": "Bluetooth Low Energy Guide"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía de conexión"
+          }
         }
       }
     },
@@ -1702,6 +2626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If there is no response on the target, forget the pairing on both devices in their respective Settings, turn Bluetooth off and on, and then initiate pairing again from the target device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si no responde, omite el enlace en los ajustes de los dos dispositivos, apaga y enciende el Bluetooth y vuelve a enlazarlos desde el otro dispositivo."
           }
         }
       }
@@ -1714,6 +2644,12 @@
             "state": "translated",
             "value": "Video Instructions"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instrucciones en vídeo"
+          }
         }
       }
     },
@@ -1724,6 +2660,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ascending"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascendente"
           }
         }
       }
@@ -1736,6 +2678,12 @@
             "state": "translated",
             "value": "Descending"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendente"
+          }
         }
       }
     },
@@ -1746,6 +2694,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Order"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orden"
           }
         }
       }
@@ -1758,6 +2712,12 @@
             "state": "translated",
             "value": "Sort"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar"
+          }
         }
       }
     },
@@ -1769,6 +2729,12 @@
             "state": "translated",
             "value": "Advertising"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible"
+          }
         }
       }
     },
@@ -1776,6 +2742,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth"
@@ -1791,6 +2763,12 @@
             "state": "translated",
             "value": "Connected Peripherals"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periféricos conectados"
+          }
         }
       }
     },
@@ -1801,6 +2779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "HID Service"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio HID"
           }
         }
       }
@@ -1813,6 +2797,12 @@
             "state": "translated",
             "value": "Added"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido"
+          }
         }
       }
     },
@@ -1823,6 +2813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Host LEDs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luces del teclado"
           }
         }
       }
@@ -1835,6 +2831,12 @@
             "state": "translated",
             "value": "Subscribed Centrals"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos suscritos"
+          }
         }
       }
     },
@@ -1845,6 +2847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keyboard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclado"
           }
         }
       }
@@ -1857,6 +2865,12 @@
             "state": "translated",
             "value": "Remote"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mando"
+          }
         }
       }
     },
@@ -1867,6 +2881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
@@ -1879,6 +2899,12 @@
             "state": "translated",
             "value": "Setup"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión"
+          }
         }
       }
     },
@@ -1889,6 +2915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Classic"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clásico"
           }
         }
       }
@@ -1901,6 +2933,12 @@
             "state": "translated",
             "value": "HID (BR/EDR) using Bluetooth Classic."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HID (BR/EDR) mediante Bluetooth clásico."
+          }
         }
       }
     },
@@ -1911,6 +2949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Android, Linux, ChromeOS, or Apple devices. For other devices, switch to Low Energy mode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android, Linux, ChromeOS o dispositivos Apple. Para otros, cambia a Bajo consumo."
           }
         }
       }
@@ -1923,6 +2967,12 @@
             "state": "translated",
             "value": "Mode"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo"
+          }
         }
       }
     },
@@ -1933,6 +2983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low Energy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajo consumo"
           }
         }
       }
@@ -1945,6 +3001,12 @@
             "state": "translated",
             "value": "HID over GATT (HOGP) using Bluetooth Low Energy (BLE)."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HID sobre GATT (HOGP) mediante Bluetooth de bajo consumo (BLE)."
+          }
         }
       }
     },
@@ -1956,6 +3018,12 @@
             "state": "translated",
             "value": "Apple devices (same Apple Account) and Windows only. For other devices, switch to Classic mode."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo dispositivos Apple (misma cuenta de Apple) y Windows. Para otros, cambia a Clásico."
+          }
         }
       }
     },
@@ -1963,6 +3031,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "No"
@@ -1978,6 +3052,12 @@
             "state": "translated",
             "value": "-"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "-"
+          }
         }
       }
     },
@@ -1988,6 +3068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí"
           }
         }
       }
@@ -2000,6 +3086,12 @@
             "state": "translated",
             "value": "Learn how to connect over Bluetooth. Open the in-app guide or watch the video walkthrough."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprende a conectar por Bluetooth. Abre la guía o mira el vídeo."
+          }
         }
       }
     },
@@ -2010,6 +3102,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Getting Started"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeros pasos"
           }
         }
       }
@@ -2022,6 +3120,12 @@
             "state": "translated",
             "value": "View Guide"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver guía"
+          }
         }
       }
     },
@@ -2032,6 +3136,488 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo"
+          }
+        }
+      }
+    },
+    "cinema.connected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        }
+      }
+    },
+    "cinema.disconnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión"
+          }
+        }
+      }
+    },
+    "cinema.connect_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect your iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta tu iPad"
+          }
+        }
+      }
+    },
+    "cinema.connect_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the iPad, open Settings > Bluetooth and tap “%@” or this iPhone's name."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el iPad, abre Ajustes > Bluetooth y toca «%@» o el nombre de este iPhone."
+          }
+        }
+      }
+    },
+    "cinema.find_device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find my iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar mi iPad"
+          }
+        }
+      }
+    },
+    "cinema.permission_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el Bluetooth"
+          }
+        }
+      }
+    },
+    "cinema.permission_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The remote needs Bluetooth to reach your iPad."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mando necesita el Bluetooth para llegar a tu iPad."
+          }
+        }
+      }
+    },
+    "cinema.hint_move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide one finger to move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza un dedo para mover el puntero"
+          }
+        }
+      }
+    },
+    "cinema.hint_tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to select"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para elegir"
+          }
+        }
+      }
+    },
+    "cinema.hint_scroll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide two fingers to browse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza dos dedos para ver más películas"
+          }
+        }
+      }
+    },
+    "cinema.hint_drag": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold, then slide to drag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsado y desliza para arrastrar"
+          }
+        }
+      }
+    },
+    "cinema.skip_back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retroceder"
+          }
+        }
+      }
+    },
+    "cinema.skip_forward": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip forward"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanzar"
+          }
+        }
+      }
+    },
+    "cinema.type": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir"
+          }
+        }
+      }
+    },
+    "cinema.type_prompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search or type…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca o escribe…"
+          }
+        }
+      }
+    },
+    "cinema.how_to_connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to connect"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo conectar"
+          }
+        }
+      }
+    },
+    "cinema.inertia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep gliding on release"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir deslizando al soltar"
+          }
+        }
+      }
+    },
+    "cinema.show_hints": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show gesture tips again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a ver los gestos"
+          }
+        }
+      }
+    },
+    "cinema.buttons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones"
+          }
+        }
+      }
+    },
+    "cinema.buttons_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a button does nothing in your video app, try the other option."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un botón no hace nada en tu app de vídeo, prueba la otra opción."
+          }
+        }
+      }
+    },
+    "cinema.skip_buttons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltar"
+          }
+        }
+      }
+    },
+    "cinema.skip_arrows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrow keys"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flechas"
+          }
+        }
+      }
+    },
+    "cinema.skip_media": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media keys"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multimedia"
+          }
+        }
+      }
+    },
+    "cinema.back_button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        }
+      }
+    },
+    "cinema.back_escape": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        }
+      }
+    },
+    "cinema.back_navigation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navegación"
+          }
+        }
+      }
+    },
+    "cinema.advanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced screens"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantallas avanzadas"
+          }
+        }
+      }
+    },
+    "cinema.advanced_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full keyboard, number remote and Bluetooth details."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclado completo, mando con números y detalles del Bluetooth."
           }
         }
       }

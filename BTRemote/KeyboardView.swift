@@ -350,7 +350,7 @@ private final class ArrowRepeater: ObservableObject {
 
 /// paces keyboard reports so rapid identical presses do not coalesce
 @MainActor
-private final class KeyTypist: ObservableObject {
+final class KeyTypist: ObservableObject {
     var send: ((KeyboardReport) -> Void)?
 
     private var queue: [KeyboardReport] = []

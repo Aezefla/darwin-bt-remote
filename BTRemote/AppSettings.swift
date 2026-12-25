@@ -9,6 +9,10 @@ enum AppSettings {
     static let liveTypingKey = "liveTyping"
     static let remoteModeKey = "remoteMode"
     static let transportKey = "transport"
+    static let scrollInertiaKey = "scrollInertia"
+    static let skipModeKey = "skipMode"
+    static let backModeKey = "backMode"
+    static let hasUsedPadKey = "hasUsedPad"
 
     static let maxAdvertisedNameLength = 26
 

@@ -32,6 +32,12 @@
             "state" : "translated",
             "value" : "Bluetooth Remote uses Bluetooth to act as a wireless keyboard, mouse, and media remote for your computer, TV, or other devices."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mando usa el Bluetooth para controlar tu iPad u otro dispositivo como teclado y ratón."
+          }
         }
       }
     }

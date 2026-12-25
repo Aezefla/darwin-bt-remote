@@ -80,10 +80,8 @@ struct ContentView: View {
     }
 
     private func _onAppear() {
-        if !hasSeenWelcome {
-            showWelcome = true
-        }
         #if os(macOS)
+            if !hasSeenWelcome { showWelcome = true }
             if hasSeenWelcome, !AccessibilityPermission.isTrusted { showAccessibilityPrompt = true }
         #endif
     }

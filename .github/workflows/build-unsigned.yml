@@ -41,3 +41,14 @@ jobs:
           name: BTRemote-ipa-${{ matrix.runner }}
           path: BTRemote.ipa
           if-no-files-found: error
+
+      - name: Take screenshots
+        continue-on-error: true
+        timeout-minutes: 25
+        run: ci_scripts/screenshots.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.runner }}
+          path: screenshots
