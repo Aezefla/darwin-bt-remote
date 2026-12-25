@@ -28,4 +28,4 @@ shot hints -demoConnected YES
 shot remote -demoConnected YES -hasUsedPad YES
 shot typing -demoConnected YES -hasUsedPad YES -demoTyping YES
 shot settings -demoConnected YES -demoPanel settings
-shot teach -demoConnected YES -demoPanel teachBack
+shot teach -demoConnected YES -demoPanel teachWindow

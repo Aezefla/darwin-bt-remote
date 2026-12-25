@@ -11,10 +11,6 @@ extension L10n {
             "cinema.taught_spot"
         }
 
-        static var teachBack: LocalizedStringKey {
-            "cinema.teach_back"
-        }
-
         static var teachWindow: LocalizedStringKey {
             "cinema.teach_window"
         }
@@ -153,18 +149,6 @@ extension L10n {
 
         static var skipMedia: LocalizedStringKey {
             "cinema.skip_media"
-        }
-
-        static var backButton: LocalizedStringKey {
-            "cinema.back_button"
-        }
-
-        static var backEscape: LocalizedStringKey {
-            "cinema.back_escape"
-        }
-
-        static var backNavigation: LocalizedStringKey {
-            "cinema.back_navigation"
         }
 
         static var advanced: LocalizedStringKey {

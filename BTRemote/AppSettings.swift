@@ -11,8 +11,6 @@ enum AppSettings {
     static let transportKey = "transport"
     static let scrollInertiaKey = "scrollInertia"
     static let skipModeKey = "skipMode"
-    static let backModeKey = "backStyle"
-    static let backSpotKey = "backSpot"
     static let windowSpotKey = "windowSpot"
     static let homeModeKey = "homeAction"
     static let windowModeKey = "windowStyle"

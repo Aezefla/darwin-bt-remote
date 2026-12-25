@@ -3537,57 +3537,6 @@
         }
       }
     },
-    "cinema.back_button": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atrás"
-          }
-        }
-      }
-    },
-    "cinema.back_escape": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escape"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escape"
-          }
-        }
-      }
-    },
-    "cinema.back_navigation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Browser back"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Navegación"
-          }
-        }
-      }
-    },
     "cinema.advanced": {
       "extractionState": "manual",
       "localizations": {
@@ -3754,23 +3703,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pulsar el botón de la app"
-          }
-        }
-      }
-    },
-    "cinema.teach_back": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teach the back button"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enseñar el botón Atrás"
           }
         }
       }
