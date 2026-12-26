@@ -116,6 +116,11 @@ public final class HIDPeripheral: NSObject, ObservableObject {
         isReadyToSendNotification
     }
 
+    /// asks for the shortest connection interval, which iOS otherwise leaves long to save power
+    public func requestLowLatency() {
+        activeRecipients().forEach { pManager?.setDesiredConnectionLatency(.low, for: $0) }
+    }
+
     public func send(_ id: UInt8, _ data: Data) {
         broadcast(data, reportID: id)
         if id == identity.boot?.keyboard {
@@ -498,6 +503,7 @@ extension HIDPeripheral: @preconcurrency CBPeripheralManagerDelegate {
         // CoreBluetooth exposes no central address
         if characteristic.uuid == GATT.report {
             profile.connect(host: nil) { [weak self] id, data in self?.send(id, data) }
+            peripheral.setDesiredConnectionLatency(.low, for: central)
         }
     }
 

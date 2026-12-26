@@ -1,6 +1,7 @@
 #if os(iOS)
     import SwiftUI
     import UIKit
+    import UIKit.UIGestureRecognizerSubclass
 
     /// 1-finger drag: moves
     /// 1-finger tap: left-clicks
@@ -23,32 +24,12 @@
             view.backgroundColor = .clear
             view.isMultipleTouchEnabled = true
             let c = context.coordinator
-            view.onTouchDown = { [weak c] in c?.touchDown() }
 
-            let move = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.handleMove(_:)))
-            move.minimumNumberOfTouches = 1
-            move.maximumNumberOfTouches = 1
-            move.delegate = c
-
-            let scroll = UIPanGestureRecognizer(target: c, action: #selector(Coordinator.handleScroll(_:)))
-            scroll.minimumNumberOfTouches = 2
-            scroll.maximumNumberOfTouches = 2
-            scroll.delegate = c
-
-            let left = UITapGestureRecognizer(target: c, action: #selector(Coordinator.handleLeft))
-            left.numberOfTouchesRequired = 1
-            left.delegate = c
-
-            let right = UITapGestureRecognizer(target: c, action: #selector(Coordinator.handleRight))
-            right.numberOfTouchesRequired = 2
-            right.delegate = c
-
-            let hold = UILongPressGestureRecognizer(target: c, action: #selector(Coordinator.handleHold(_:)))
-            hold.minimumPressDuration = 0.5
-            hold.allowableMovement = 6
-            hold.delegate = c
-
-            [move, scroll, left, right, hold].forEach { view.addGestureRecognizer($0) }
+            let touches = PadGesture(target: nil, action: nil)
+            touches.handler = c
+            touches.cancelsTouchesInView = false
+            touches.delaysTouchesEnded = false
+            view.addGestureRecognizer(touches)
             return view
         }
 
@@ -66,90 +47,141 @@
         }
 
         @MainActor
-        final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        final class Coordinator {
             let link: MouseLink
             var moveSensitivity: CGFloat = 1
             var scrollSensitivity: CGFloat = 1
             var coasts = true
             var onTouch: () -> Void = {}
 
+            private var tracker = PadTracker()
             private var pointer = PointerTracker()
             private var scrollTracker = ScrollTracker()
             private var touchStoppedCoasting = false
+            private var hold: Task<Void, Never>?
 
             init(link: MouseLink) {
                 self.link = link
             }
 
-            func touchDown() {
-                touchStoppedCoasting = link.stopCoasting()
-                onTouch()
+            func fingersDown(isFirst: Bool, total: Int, time: Double) {
+                if isFirst {
+                    touchStoppedCoasting = link.stopCoasting()
+                    pointer.reset()
+                    onTouch()
+                    _startHold()
+                }
+                if total == 2 { scrollTracker.reset() }
+                tracker.fingersDown(total: total, time: time)
             }
 
-            @objc func handleMove(_ pan: UIPanGestureRecognizer) {
-                guard let view = pan.view else { return }
-                if pan.state == .began { pointer.reset() }
-                let t = pan.translation(in: view)
-                let v = pan.velocity(in: view)
-                pan.setTranslation(.zero, in: view)
-                let (dX, dY) = pointer.add(t, speed: hypot(v.x, v.y), sensitivity: moveSensitivity)
-                link.move(dX: dX, dY: dY)
+            func moved(_ delta: CGPoint, time: Double) {
+                _perform(tracker.moved(delta, time: time))
             }
 
-            @objc func handleScroll(_ pan: UIPanGestureRecognizer) {
-                guard let view = pan.view else { return }
-                if pan.state == .began { scrollTracker.reset() }
-                let t = pan.translation(in: view)
-                pan.setTranslation(.zero, in: view)
-                let (wheel, horizontal) = scrollTracker.add(t, sensitivity: scrollSensitivity)
-                link.scroll(wheel: wheel, pan: horizontal)
-                if pan.state == .ended, coasts {
-                    link.coast(ScrollMomentum(
-                        velocity: pan.velocity(in: view),
-                        tracker: scrollTracker,
-                        sensitivity: scrollSensitivity
-                    ))
+            func fingersUp(remaining: Int, time: Double) {
+                if remaining == 0 { hold?.cancel() }
+                _perform(tracker.fingersUp(remaining: remaining, time: time))
+            }
+
+            func cancel() {
+                hold?.cancel()
+                _perform(tracker.cancel())
+            }
+
+            private func _startHold() {
+                hold?.cancel()
+                hold = Task { [weak self] in
+                    try? await Task.sleep(nanoseconds: UInt64(PadTracker.holdDelay * 1_000_000_000))
+                    guard !Task.isCancelled, let self else { return }
+                    _perform(tracker.held())
                 }
             }
 
-            @objc func handleLeft() {
-                // like iOS lists: a tap that stops the glide does not click
-                guard !touchStoppedCoasting else { return }
-                Haptics.tap()
-                link.click(.left)
-            }
-
-            @objc func handleRight() {
-                Haptics.tap()
-                link.click(.right)
-            }
-
-            @objc func handleHold(_ press: UILongPressGestureRecognizer) {
-                switch press.state {
-                case .began:
+            private func _perform(_ action: PadTracker.Action?) {
+                switch action {
+                case let .move(delta, speed):
+                    let (dX, dY) = pointer.add(delta, speed: speed, sensitivity: moveSensitivity)
+                    link.move(dX: dX, dY: dY)
+                case let .scroll(delta):
+                    let (wheel, horizontal) = scrollTracker.add(delta, sensitivity: scrollSensitivity)
+                    link.scroll(wheel: wheel, pan: horizontal)
+                case let .scrollEnded(velocity):
+                    guard coasts else { return }
+                    link.coast(ScrollMomentum(
+                        velocity: velocity, tracker: scrollTracker, sensitivity: scrollSensitivity
+                    ))
+                case let .tap(fingers):
+                    // like iOS lists: a tap that stops the glide does not click
+                    guard !touchStoppedCoasting else { return }
+                    Haptics.tap()
+                    link.click(fingers == 2 ? .right : .left)
+                case .dragBegan:
                     Haptics.tap()
                     link.press(.left)
-                case .ended, .cancelled, .failed:
+                case .dragEnded:
                     link.release(.left)
-                default:
+                case nil:
                     break
                 }
-            }
-
-            nonisolated func gestureRecognizer(
-                _ gestureRecognizer: UIGestureRecognizer,
-                shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
-            ) -> Bool {
-                true
             }
         }
     }
 
-    /// reports touches as they land and glows softly under the finger
+    /// owns every touch from the moment it lands, so nothing around the pad can delay or steal it
+    final class PadGesture: UIGestureRecognizer {
+        weak var handler: TouchpadView.Coordinator?
+
+        private var active: Set<UITouch> = []
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+            let isFirst = active.isEmpty
+            active.formUnion(touches)
+            handler?.fingersDown(isFirst: isFirst, total: active.count, time: event.timestamp)
+            state = isFirst ? .began : .changed
+        }
+
+        override func touchesMoved(_: Set<UITouch>, with event: UIEvent) {
+            guard let view, !active.isEmpty else { return }
+            var sum = CGPoint.zero
+            for touch in active where touch.phase == .moved {
+                let now = touch.location(in: view)
+                let before = touch.previousLocation(in: view)
+                sum.x += now.x - before.x
+                sum.y += now.y - before.y
+            }
+            let count = CGFloat(active.count)
+            handler?.moved(CGPoint(x: sum.x / count, y: sum.y / count), time: event.timestamp)
+            state = .changed
+        }
+
+        override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+            active.subtract(touches)
+            handler?.fingersUp(remaining: active.count, time: event.timestamp)
+            state = active.isEmpty ? .ended : .changed
+        }
+
+        override func touchesCancelled(_: Set<UITouch>, with _: UIEvent) {
+            active.removeAll()
+            handler?.cancel()
+            state = .cancelled
+        }
+
+        override func reset() {
+            super.reset()
+            guard !active.isEmpty else { return }
+            active.removeAll()
+            handler?.cancel()
+        }
+
+        override func canBePrevented(by _: UIGestureRecognizer) -> Bool {
+            false
+        }
+    }
+
+    /// glows softly under the finger
     final class PadSurface: UIView {
         private static let glowSize: CGFloat = 220
-
-        var onTouchDown: () -> Void = {}
 
         private let glow: CAGradientLayer = {
             let layer = CAGradientLayer()
@@ -175,7 +207,6 @@
 
         override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
             super.touchesBegan(touches, with: event)
-            onTouchDown()
             _follow(touches)
             glow.opacity = 1
         }

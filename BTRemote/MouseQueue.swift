@@ -21,6 +21,9 @@ struct MouseQueue {
     private(set) var buttons: MouseButtons = []
     private var entries: [Entry] = []
     private var needsRest = false
+    private var idleFrames = 0
+    /// a closing empty report is only worth sending once the finger has stopped
+    private static let framesBeforeRest = 8
 
     var isEmpty: Bool {
         entries.isEmpty && !needsRest
@@ -46,10 +49,15 @@ struct MouseQueue {
     mutating func next() -> MouseReport? {
         guard !entries.isEmpty else {
             guard needsRest else { return nil }
+            idleFrames += 1
+            guard idleFrames >= Self.framesBeforeRest else { return nil }
             needsRest = false
             return MouseReport(buttons: buttons)
         }
+        idleFrames = 0
         let entry = entries[0]
+        // evens out touches that arrive two in one frame and none in the next, unless a click is waiting
+        let smooths = entries.count == 1
         // a button change goes first and alone, so a click never lands mid-move
         if entry.isButtonChange {
             entries[0].isButtonChange = false
@@ -59,8 +67,8 @@ struct MouseQueue {
         }
         let report = MouseReport(
             buttons: entry.buttons,
-            dX: Self.take(&entries[0].dX),
-            dY: Self.take(&entries[0].dY),
+            dX: Self.take(&entries[0].dX, smooths: smooths),
+            dY: Self.take(&entries[0].dY, smooths: smooths),
             wheel: Self.take(&entries[0].wheel),
             pan: Self.take(&entries[0].pan)
         )
@@ -73,8 +81,9 @@ struct MouseQueue {
         max(-limit, min(limit, value))
     }
 
-    private static func take(_ value: inout Int) -> Int8 {
-        let part = max(-127, min(127, value))
+    private static func take(_ value: inout Int, smooths: Bool = false) -> Int8 {
+        let wanted = smooths && abs(value) > 2 ? Int((Double(value) * 0.5).rounded()) : value
+        let part = max(-127, min(127, wanted))
         value -= part
         return Int8(part)
     }

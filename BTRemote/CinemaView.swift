@@ -185,6 +185,7 @@
 
         private func _padTouched() {
             screen.touched()
+            link.keepFast { lowEnergy.requestLowLatency() }
             if isConnected, !hasUsedPad { withAnimation(.easeOut(duration: 0.4)) { hasUsedPad = true } }
         }
 

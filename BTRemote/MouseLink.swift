@@ -13,6 +13,7 @@
         private var momentum: ScrollMomentum?
         private var displayLink: CADisplayLink?
         private var blockedFrames = 0
+        private var lastFastRequest = -Double.infinity
         private var script: [MouseReport] = []
         private var recorder: SpotRecorder?
 
@@ -80,6 +81,14 @@
         func stopCoasting() -> Bool {
             defer { momentum = nil }
             return momentum != nil
+        }
+
+        /// asks again now and then, since iOS may slow the connection down when idle
+        func keepFast(_ request: () -> Void) {
+            let now = CACurrentMediaTime()
+            guard now - lastFastRequest > 20 else { return }
+            lastFastRequest = now
+            request()
         }
 
         private func _wake() {

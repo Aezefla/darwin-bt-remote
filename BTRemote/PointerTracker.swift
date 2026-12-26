@@ -3,8 +3,8 @@ import Foundation
 
 /// turns 1-finger drag deltas into pointer counts: slower than linear for aiming, faster for crossing the screen
 struct PointerTracker {
-    private static let slowGain: CGFloat = 0.45
-    private static let fastGain: CGFloat = 1.6
+    private static let slowGain: CGFloat = 0.6
+    private static let fastGain: CGFloat = 1.4
     /// finger speed, in points per second, where `fastGain` is reached
     private static let fastSpeed: CGFloat = 1000
 
