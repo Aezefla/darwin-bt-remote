@@ -88,27 +88,36 @@ public final class HIDPeripheral: NSObject, ObservableObject {
     }
 
     private func _resetForRestart() {
-        profile.disconnect()
         pManager?.stopAdvertising()
         pManager = nil
         isAdvertising = false
-        isHIDServiceAdded = false
+        _forgetHosts()
+        _forgetServices()
+    }
+
+    /// Bluetooth going off drops every host without a single unsubscribe callback
+    private func _forgetHosts() {
+        profile.disconnect()
         isReadyToSendNotification = true
         pendingBroadcasts.removeAll()
+        subscribedCentrals.removeAll()
+        inactiveCentrals.removeAll()
+        connectedCentrals.removeAll()
+        centralObjects.removeAll()
+        serviceChangedArmed = false
+    }
+
+    private func _forgetServices() {
+        isHIDServiceAdded = false
         batteryServiceObj = nil
         deviceInfoServiceObj = nil
         hidServiceObj = nil
         serviceChangedObj = nil
-        serviceChangedArmed = false
         batteryLevelChar = nil
         bootMouseInputChar = nil
         bootKeyboardInputChar = nil
         bootKeyboardOutputChar = nil
         charsByReport.removeAll()
-        subscribedCentrals.removeAll()
-        inactiveCentrals.removeAll()
-        connectedCentrals.removeAll()
-        centralObjects.removeAll()
     }
 
     /// false while the system queue is full, when a new report would replace the pending one
@@ -434,12 +443,15 @@ extension HIDPeripheral: @preconcurrency CBPeripheralManagerDelegate {
     public func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
         state = peripheral.state
         _trace("CB state -> \(peripheral.state.rawValue)")
-        if peripheral.state == .poweredOn, isHIDServiceAllowed, !isHIDServiceAdded {
-            installServices()
+        guard peripheral.state != .poweredOn else {
+            // start() also resumes advertising when the services survived
+            if isHIDServiceAllowed { start() }
+            return
         }
-        if peripheral.state != .poweredOn {
-            isAdvertising = false
-        }
+        isAdvertising = false
+        _forgetHosts()
+        // iOS keeps the services while Bluetooth is off, and clears them in any lower state
+        if peripheral.state != .poweredOff { _forgetServices() }
     }
 
     public func peripheralManager(_ peripheral: CBPeripheralManager, didAdd service: CBService, error: Error?) {
