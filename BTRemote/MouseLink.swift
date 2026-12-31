@@ -2,7 +2,7 @@
     import QuartzCore
     import SwiftUI
 
-    /// sends mouse input once per screen frame, waiting for the radio instead of dropping reports
+    /// sends mouse input every screen frame, waiting for the radio instead of dropping reports
     @MainActor
     final class MouseLink: NSObject, ObservableObject {
         private static let maxBlockedFrames = 15
@@ -123,6 +123,10 @@
                 hid.sendMouse(script.removeFirst())
             } else if let report = recorder?.next() ?? queue.next() {
                 hid.sendMouse(report)
+                // a fast flick outgrows one report per frame, and the pointer would trail behind the finger
+                if recorder == nil, queue.isBacklogged, hid.canSend(), let extra = queue.next() {
+                    hid.sendMouse(extra)
+                }
             }
         }
     }

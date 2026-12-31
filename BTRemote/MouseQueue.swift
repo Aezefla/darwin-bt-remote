@@ -29,6 +29,12 @@ struct MouseQueue {
         entries.isEmpty && !needsRest
     }
 
+    /// more motion than one report can carry, with no click waiting behind it
+    var isBacklogged: Bool {
+        guard entries.count == 1, let entry = entries.first, !entry.isButtonChange else { return false }
+        return max(abs(entry.dX), abs(entry.dY)) >= 127
+    }
+
     mutating func add(dX: Int = 0, dY: Int = 0, wheel: Int = 0, pan: Int = 0) {
         guard dX != 0 || dY != 0 || wheel != 0 || pan != 0 else { return }
         if entries.isEmpty { entries.append(Entry(buttons: buttons)) }

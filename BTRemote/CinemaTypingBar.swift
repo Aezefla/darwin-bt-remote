@@ -62,9 +62,17 @@
             typist.enqueue(reports)
         }
 
+        /// the iPhone keyboard curls quotes and joins dashes on its own
+        private static let plainPunctuation: [Character: String] = [
+            "\u{2018}": "'", "\u{2019}": "'", "\u{201C}": "\"", "\u{201D}": "\"",
+            "\u{2013}": "-", "\u{2014}": "-", "\u{2026}": "..."
+        ]
+
         /// a Bluetooth keyboard has no accented letters, and searches work without them
         static func typeable(_ text: String) -> String {
             text.folding(options: .diacriticInsensitive, locale: nil)
+                .map { plainPunctuation[$0] ?? String($0) }
+                .joined()
                 .filter { !HIDInput.keyReports(for: $0).isEmpty }
         }
     }

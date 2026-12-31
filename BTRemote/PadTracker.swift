@@ -33,6 +33,9 @@ struct PadTracker {
     private var travel = CGPoint.zero
     private var speed: CGFloat = 0
     private var samples: [(time: Double, delta: CGPoint)] = []
+    private var hasScrolled = false
+    /// a second finger landed while the pointer was moving
+    private var interruptsMove = false
 
     /// `total` counts every finger on the pad
     mutating func fingersDown(total: Int, time: Double) {
@@ -41,11 +44,15 @@ struct PadTracker {
             mostFingers = 0
             startTime = time
             speed = 0
+            hasScrolled = false
+            interruptsMove = false
         }
         fingers = total
         mostFingers = max(mostFingers, total)
         lastTime = time
-        if total == 2, mode == .moving || mode == .waiting {
+        // a finger that comes back after scrolling scrolls again
+        if total == 2, mode == .moving || mode == .waiting || (mode == .done && hasScrolled) {
+            interruptsMove = mode == .moving
             mode = .waiting
             travel = .zero
             samples.removeAll()
@@ -62,6 +69,8 @@ struct PadTracker {
         speed += (hypot(delta.x, delta.y) / CGFloat(elapsed) - speed) * 0.25
         switch mode {
         case .waiting:
+            // the finger left behind by a two-finger tap must not move the pointer
+            guard fingers == 2 || mostFingers == 1 else { return nil }
             travel.x += delta.x
             travel.y += delta.y
             let distance = hypot(travel.x, travel.y)
@@ -73,6 +82,7 @@ struct PadTracker {
             let start = CGPoint(x: travel.x * rest, y: travel.y * rest)
             if fingers == 2 {
                 mode = .scrolling
+                hasScrolled = true
                 samples = [(time, delta)]
                 return .scroll(start)
             }
@@ -105,9 +115,16 @@ struct PadTracker {
             return .dragEnded
         case .waiting:
             // with two fingers, the tap counts once both are up
-            guard remaining == 0 else { return nil }
+            guard remaining == 0 else {
+                if hasScrolled {
+                    mode = .done
+                } else if interruptsMove {
+                    mode = .moving
+                }
+                return nil
+            }
             mode = .done
-            return time - startTime < Self.tapDuration ? .tap(fingers: mostFingers) : nil
+            return !hasScrolled && time - startTime < Self.tapDuration ? .tap(fingers: mostFingers) : nil
         case .moving, .done:
             if remaining == 0 { mode = .done }
             return nil

@@ -184,8 +184,7 @@
         }
 
         private func _padTouched() {
-            screen.touched()
-            link.keepFast { lowEnergy.requestLowLatency() }
+            _used()
             if isConnected, !hasUsedPad { withAnimation(.easeOut(duration: 0.4)) { hasUsedPad = true } }
         }
 
@@ -296,10 +295,19 @@
                 }
                 .frame(height: 68)
             }
+            .disabled(!isConnected)
+            .opacity(isConnected ? 1 : 0.35)
+            .animation(.easeInOut(duration: 0.25), value: isConnected)
+        }
+
+        /// every use wakes the screen and keeps the connection quick
+        private func _used() {
+            screen.touched()
+            link.keepFast { lowEnergy.requestLowLatency() }
         }
 
         private func _skip(_ key: Keycode, _ media: ConsumerKey) {
-            screen.touched()
+            _used()
             switch skipMode {
             case .arrows: shortcuts.run(.key(key), on: hid)
             case .media: shortcuts.run(.consumer(ConsumerReport(key: media)), on: hid)
@@ -311,22 +319,22 @@
         }
 
         private func _home() {
-            screen.touched()
+            _used()
             actions.home(homeMode)
         }
 
         private func _shrink() {
-            screen.touched()
+            _used()
             if windowMode == .taught, windowSpot.isEmpty { panel = .teachWindow } else { actions.window(windowMode) }
         }
 
         private func _tap(_ key: ConsumerKey) {
-            screen.touched()
+            _used()
             shortcuts.run(.consumer(ConsumerReport(key: key)), on: hid)
         }
 
         private func _consumer(_ report: ConsumerReport) {
-            screen.touched()
+            _used()
             hid.sendConsumer(report)
         }
 

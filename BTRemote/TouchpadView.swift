@@ -71,7 +71,10 @@
                     onTouch()
                     _startHold()
                 }
-                if total == 2 { scrollTracker.reset() }
+                if total == 2 {
+                    link.stopCoasting()
+                    scrollTracker.reset()
+                }
                 tracker.fingersDown(total: total, time: time)
             }
 
